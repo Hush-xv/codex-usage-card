@@ -6,6 +6,8 @@ Codex Usage Card is an **unofficial macOS add-on** for the Codex desktop app. It
 
 **Status:** [v0.9.5 Beta](https://github.com/Lorie7813/codex-usage-card/releases/tag/v0.9.5-beta.1) publicly released on 2026-11-04 · macOS only · UI55. This is the final planned version; continued maintenance and compatibility with future Codex versions are not promised. The helper is ad-hoc signed and not Apple-notarized. This project is **not affiliated with or endorsed by OpenAI**. The [v0.9.4 Beta Release](https://github.com/Lorie7813/codex-usage-card/releases/tag/v0.9.4-beta.1) remains available.
 
+**Fork maintenance note:** This fork has no published Release. The [runtime source snapshot](runtime/README.md) includes a local credit-count fix that is absent from the upstream ZIP. The maintainer accepts the documented local CDP risk; each user should assess it before installation.
+
 ## Features
 
 - Remaining usage as a percentage, not context-window size or conversation tokens.
@@ -79,7 +81,9 @@ Distributed under the applicable [MIT license](LICENSE). The original copyright 
 
 **当前版本：v0.9.5 Beta 已公开发布（2026 年 11 月 4 日），仅适用于 macOS，UI VERSION 55。** 这是最终计划版本，不承诺持续维护或未来 Codex 兼容性；helper 为 ad-hoc 签名，未经 Apple 公证。真实单环及自然 CDP 断连恢复未专项验证。旧版 v0.9.4 Release 保留。
 
-**安装方法：** 从本项目 Releases 下载 macOS ZIP 和 SHA256 校验信息，核对后完整解压。在解压目录运行 `安装.command`，或使用 Node.js 24+ 执行 `node manage.cjs install`。保存工作并按 **⌘Q** 退出 Codex，再点击**原来的 Codex 图标**启动。为连接本地调试接口，插件可能在符合安全条件时自动重新打开一次客户端。
+**Fork 维护说明：** 本仓库尚无 Release。[运行源码快照](runtime/README.md) 包含尚未发布的重置卡计数修复。维护者接受现有 CDP 本机调试端口风险；其他使用者应自行评估。
+
+**安装方法：** 从[上游 v0.9.5 Beta Release](https://github.com/Lorie7813/codex-usage-card/releases/tag/v0.9.5-beta.1) 下载 macOS ZIP 和 SHA256 校验信息，核对后完整解压。在解压目录运行 `安装.command`，或使用 Node.js 24+ 执行 `node manage.cjs install`。保存工作并按 **⌘Q** 退出 Codex，再点击**原来的 Codex 图标**启动。为连接本地调试接口，插件可能在符合安全条件时自动重新打开一次客户端。
 
 **重要提醒：** 安装包未经 Apple 公证；不要关闭系统级安全防护。插件使用本机调试端口，该接口具备较高权限，请勿转发或开放给其他设备。管理器仅接受指定端口的本机 WebSocket 地址，但本机地址校验并不提供身份认证。安装不会自动清理 Dock、Launchpad 或移动旧快捷方式，也不会重启 Dock。自动更新保持禁用，包内不提供更新快捷入口。卸载可在解压目录运行 `node manage.cjs uninstall`。
 
